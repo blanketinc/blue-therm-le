@@ -56,3 +56,43 @@ buck-out/
 *.jsbundle
 
 package-lock.json
+
+# TypeScript
+*.tsbuildinfo
+lib/
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Jest
+.jest/
+
+# ESLint
+.eslintcache
+
+# Prettier
+.prettierrc.cache
+
+# Editor directories and files
+.vscode/
+*.swp
+*.swo
+*~
+
+# Backup files
+*.backup
+*.bak
+
+# Example app
+example/ios/Pods/
+example/ios/build/
+example/android/build/
+example/android/.gradle/
+example/node_modules/
+
+# Generated files
+ios/build/
+android/build/
+android/.cxx/
+android/app/build/
