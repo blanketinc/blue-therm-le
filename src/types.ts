@@ -54,6 +54,34 @@ export const ThermBlueToothErrorCode = {
   LE_DISABLED: 3,
 } as const;
 
+/**
+ * Bluetooth status information
+ */
+export interface BluetoothStatus {
+  isAvailable: boolean;
+  errorCode: number;
+  errorMessage: string;
+}
+
+/**
+ * Bluetooth thermometer device information
+ */
+export interface Device {
+  identifier: string;
+  name: string;
+  type: string;
+  manufacturerName: string;
+  serialNumber: string;
+  modelNumber: string;
+  connectionState: string;
+  isConnected: boolean;
+  isReady: boolean;
+  maxSensorCount: number;
+  batteryLevel: number;
+  unit?: string;
+  temperature?: number;
+}
+
 // Type exports
 export type NotificationType =
   typeof ThermNotificationType[keyof typeof ThermNotificationType];
@@ -62,6 +90,3 @@ export type ConnectionState =
 export type Unit = typeof ThermUnit[keyof typeof ThermUnit];
 export type BluetoothErrorCode =
   typeof ThermBlueToothErrorCode[keyof typeof ThermBlueToothErrorCode];
-
-// Re-export Device type from spec
-export type { Device, BluetoothStatus } from './NativeBlueThermLe';

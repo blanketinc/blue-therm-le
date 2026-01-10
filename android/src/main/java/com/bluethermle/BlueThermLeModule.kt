@@ -27,7 +27,7 @@ class BlueThermLeModule(reactContext: ReactApplicationContext) :
 
     companion object {
         private const val TAG = "BlueThermLe"
-        private const val NAME = "BlueThermLe"
+        internal const val NAME = "BlueThermLe"
     }
 
     private val thermaLib: ThermaLib = ThermaLib.instance(reactContext)

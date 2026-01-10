@@ -22,6 +22,9 @@ module.exports = {
         packageImportPath: 'import com.bluethermle.BlueThermLePackage;',
         // Package instance creation (optional with New Architecture)
         packageInstance: 'new BlueThermLePackage()',
+        // Explicitly disable codegen - this is a Bridge-only module
+        componentDescriptors: null,
+        cmakeListsPath: null,
       },
     },
   },

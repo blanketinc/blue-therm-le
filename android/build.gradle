@@ -17,11 +17,6 @@ buildscript {
 apply plugin: 'com.android.library'
 apply plugin: 'kotlin-android'
 
-def reactNativeArchitectures() {
-    def value = project.getProperties().get("reactNativeArchitectures")
-    return value ? value.split(",") : ["armeabi-v7a", "x86", "x86_64", "arm64-v8a"]
-}
-
 android {
     namespace "com.bluethermle"
     compileSdkVersion safeExtGet("compileSdkVersion", 34)
@@ -31,8 +26,6 @@ android {
         targetSdkVersion safeExtGet("targetSdkVersion", 34)
         versionCode 1
         versionName "2.0.0"
-
-        buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", "false"
     }
 
     buildFeatures {
@@ -50,20 +43,6 @@ android {
 
     lintOptions {
         abortOnError false
-    }
-
-    sourceSets {
-        main {
-            if (project.ext.has("newArchEnabled") && project.ext.newArchEnabled) {
-                java.srcDirs += [
-                    "src/newarch"
-                ]
-            } else {
-                java.srcDirs += [
-                    "src/oldarch"
-                ]
-            }
-        }
     }
 }
 

@@ -1,6 +1,6 @@
 {
   "name": "react-native-blue-therm-le",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "React Native bridge for ETI ThermaLib Bluetooth thermometers with TurboModule support",
   "main": "lib/commonjs/index.js",
   "module": "lib/module/index.js",
@@ -26,13 +26,8 @@
     "lint:fix": "eslint \"**/*.{js,ts,tsx}\" --fix",
     "format": "prettier --write \"**/*.{js,ts,tsx,json,md}\"",
     "prepare": "bob build",
-    "clean": "del-cli lib",
-    "test": "jest",
-    "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage",
     "example": "yarn --cwd example",
-    "pods": "cd example && pod-install --quiet",
-    "bootstrap": "yarn example && yarn && yarn pods"
+    "bootstrap": "yarn example && yarn"
   },
   "keywords": [
     "react-native",
@@ -62,19 +57,14 @@
   },
   "devDependencies": {
     "@react-native/eslint-config": "^0.76.0",
-    "@types/jest": "^29.5.0",
     "@types/react": "^18.2.0",
-    "del-cli": "^5.1.0",
     "eslint": "^8.56.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-prettier": "^5.1.0",
-    "jest": "^29.7.0",
-    "pod-install": "^0.2.0",
     "prettier": "^3.2.0",
     "react": "^18.2.0",
     "react-native": "^0.76.0",
     "react-native-builder-bob": "^0.23.0",
-    "react-test-renderer": "^18.2.0",
     "typescript": "^5.3.0"
   },
   "peerDependencies": {
@@ -85,14 +75,6 @@
     "node": ">= 18.0.0"
   },
   "packageManager": "yarn@3.6.4",
-  "codegenConfig": {
-    "name": "RNBlueThermLeSpec",
-    "type": "modules",
-    "jsSrcsDir": "src",
-    "android": {
-      "javaPackageName": "com.bluethermle"
-    }
-  },
   "react-native-builder-bob": {
     "source": "src",
     "output": "lib",

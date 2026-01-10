@@ -7,8 +7,7 @@
  */
 
 import { NativeEventEmitter, NativeModules, Platform } from 'react-native';
-import NativeBlueThermLe from './NativeBlueThermLe';
-import type { Device, BluetoothStatus } from './NativeBlueThermLe';
+import type { Device, BluetoothStatus } from './types';
 
 /**
  * Error message shown when the module is not linked properly
@@ -21,12 +20,8 @@ const LINKING_ERROR =
 
 /**
  * Get the native module with proper error handling
- * For older React Native versions that don't support TurboModules,
- * fall back to the legacy NativeModules approach
  */
-const BlueThermLeModule = NativeBlueThermLe
-  ? NativeBlueThermLe
-  : NativeModules.BlueThermLe
+const BlueThermLeModule = NativeModules.BlueThermLe
   ? NativeModules.BlueThermLe
   : new Proxy(
       {},
